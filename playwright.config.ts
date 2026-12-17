@@ -1,20 +1,10 @@
-import { defineConfig, devices, type ReporterDescription } from "@playwright/test";
+import { defineConfig, devices } from "@playwright/test";
 import dotenv from "dotenv";
 import path from "path";
 
 dotenv.config({
   path: path.resolve(__dirname, ".env.staging"),
 });
-
-const reporters: ReporterDescription[] = [
-  ["list"],
-  ["html", { open: "never" }],
-];
-
-// Only enable Veriqa reporter when both Project ID and API Token are configured
-if (process.env.VERIQA_PROJECT_ID && process.env.VERIQA_API_TOKEN) {
-  reporters.push(["@veriqa-digiex/playwright-reporter"]);
-}
 
 export default defineConfig({
   testDir: "./tests",
@@ -27,7 +17,19 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   workers: process.env.CI ? 2 : undefined,
-  reporter: reporters,
+  reporter: [
+    ["list"],
+    ["html", { open: "never" }],
+    [
+      "@veriqa-digiex/playwright-reporter",
+      {
+        apiUrl: process.env.VERIQA_API_URL || "https://221.121.1.229.sslip.io",
+        apiToken: process.env.VERIQA_API_TOKEN,
+        projectId: process.env.VERIQA_PROJECT_ID,
+        environment: process.env.VERIQA_ENVIRONMENT || "staging",
+      },
+    ],
+  ],
   use: {
     baseURL: process.env.BASE_URL || "https://veriqa-fe.vercel.app",
     screenshot: "only-on-failure",
