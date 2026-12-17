@@ -1,0 +1,10 @@
+{
+  "invalidCredentials": {
+    "email": "invalid-ci-demo@veriqa.test",
+    "password": "WrongPassword123!"
+  },
+  "malformedEmail": {
+    "email": "invalid-email-without-at",
+    "password": "SomePassword123!"
+  }
+}

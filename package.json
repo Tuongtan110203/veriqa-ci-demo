@@ -1,0 +1,23 @@
+{
+  "name": "veriqa-ci-demo",
+  "version": "1.0.0",
+  "description": "Minimal Playwright POM demo for Veriqa Login & CI integration",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:chrome": "playwright test --project=chromium",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "@types/node": "^25.6.0",
+    "@veriqa-digiex/playwright-reporter": "latest",
+    "typescript": "^5.8.2"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2"
+  }
+}
