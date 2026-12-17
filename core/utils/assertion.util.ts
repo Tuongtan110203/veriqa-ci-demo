@@ -12,4 +12,12 @@ export class AssertionUtil {
   static async hasText(locator: Locator, expected: string | RegExp) {
     await expect(locator).toHaveText(expected);
   }
+
+  static async hasAttribute(
+    locator: Locator,
+    attribute: string,
+    expected: string | RegExp,
+  ) {
+    await expect(locator).toHaveAttribute(attribute, expected);
+  }
 }
