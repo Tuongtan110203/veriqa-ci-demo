@@ -3,10 +3,19 @@ name: Playwright Tests
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
     inputs:
+      spec:
+        description: "Optional spec file path (e.g. tests/e2e/auth/login.spec.ts)"
+        required: false
+        default: ""
       grep:
         description: "Optional Playwright --grep filter (e.g. SD123587)"
+        required: false
+        default: ""
+      project:
+        description: "Optional Playwright project (browser)"
         required: false
         default: ""
 
@@ -37,12 +46,14 @@ jobs:
           VERIQA_API_TOKEN: ${{ secrets.VERIQA_API_TOKEN }}
           TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
           TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
+          SPEC: ${{ inputs.spec }}
+          GREP: ${{ inputs.grep }}
+          PROJECT: ${{ inputs.project }}
         run: |
-          if [ -n "${{ inputs.grep }}" ]; then
-            npx playwright test --project=chromium --grep "${{ inputs.grep }}"
-          else
-            npx playwright test --project=chromium
-          fi
+          npx playwright test \
+            ${SPEC:+"$SPEC"} \
+            ${PROJECT:+--project="$PROJECT"} \
+            ${GREP:+--grep "$GREP"}
 
       - uses: actions/upload-artifact@v4
         if: always()
