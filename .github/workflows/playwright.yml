@@ -41,7 +41,7 @@ jobs:
         env:
           CI: "true"
           BASE_URL: ${{ secrets.BASE_URL || 'https://veriqa-fe.vercel.app' }}
-          VERIQA_API_URL: ${{ secrets.VERIQA_API_URL || 'https://221.121.1.229.sslip.io' }}
+          VERIQA_API_URL: ${{ secrets.VERIQA_API_URL || 'https://api.veriqa.xyz' }}
           VERIQA_PROJECT_ID: ${{ secrets.VERIQA_PROJECT_ID }}
           VERIQA_API_TOKEN: ${{ secrets.VERIQA_API_TOKEN }}
           TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}

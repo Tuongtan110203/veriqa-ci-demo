@@ -23,7 +23,7 @@ export default defineConfig({
     [
       "@veriqa-digiex/playwright-reporter",
       {
-        apiUrl: process.env.VERIQA_API_URL || "https://221.121.1.229.sslip.io",
+        apiUrl: process.env.VERIQA_API_URL || "https://api.veriqa.xyz",
         apiToken: process.env.VERIQA_API_TOKEN,
         projectId: process.env.VERIQA_PROJECT_ID,
         environment: process.env.VERIQA_ENVIRONMENT || "staging",

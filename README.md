@@ -48,7 +48,7 @@ Mở `tests/e2e/auth/login.spec.ts` và đổi 3 tag mẫu:
    - `VERIQA_PROJECT_ID`: copy ở Veriqa (**Settings → API & integrations**)
    - `VERIQA_API_TOKEN`: tạo token có quyền `runs:write` ở Veriqa (**Settings → API & integrations**)
    - `TEST_USER_EMAIL` & `TEST_USER_PASSWORD`: tài khoản Veriqa hợp lệ để chạy case 1
-   - *(Tuỳ chọn)* `VERIQA_API_URL`: mặc định `https://221.121.1.229.sslip.io`
+   - *(Tuỳ chọn)* `VERIQA_API_URL`: mặc định `https://api.veriqa.xyz`
 3. Vào Veriqa -> **Settings → Continuous integration → Connect to CI**:
    - **Repository owner**: tài khoản/org GitHub của bạn
    - **Repository name**: `veriqa-ci-demo`
