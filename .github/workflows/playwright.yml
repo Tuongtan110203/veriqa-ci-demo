@@ -22,7 +22,7 @@ on:
         description: "Change the login/register pages on purpose (Visual Regression demo)"
         type: boolean
         required: false
-        default: false
+        default: true
 
 jobs:
   e2e:
@@ -54,7 +54,8 @@ jobs:
           SPEC: ${{ inputs.spec }}
           GREP: ${{ inputs.grep }}
           PROJECT: ${{ inputs.project }}
-          VISUAL_BREAK: ${{ inputs.visual_break && '1' || '' }}
+          # every run looks different unless the input is unticked (it is empty on push and pull_request)
+          VISUAL_BREAK: ${{ (github.event_name != 'workflow_dispatch' || inputs.visual_break) && github.run_number || '' }}
         run: |
           npx playwright test \
             ${SPEC:+"$SPEC"} \

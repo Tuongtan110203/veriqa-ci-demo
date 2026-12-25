@@ -3,7 +3,9 @@
  * approved one for the same name, browser and width (Visual Regression page): the first run gives "New" screenshots
  * to approve, later runs say "Changed" when the page looks different.
  *
- * VISUAL_BREAK=1 (workflow input "visual_break") changes the pages on purpose, to see Veriqa flag it.
+ * VISUAL_BREAK=<number> changes both pages on purpose, to see Veriqa flag it. CI passes its run number and every
+ * number gives another colour: a run differs from the approved one even after an earlier change was approved.
+ * Untick the workflow input "visual_break" to send the real pages.
  */
 import { test, type Page, type TestInfo } from "@playwright/test";
 
@@ -12,12 +14,17 @@ const PAGES = [
   { name: "register", path: "/register", title: "Register page looks right" },
 ];
 
+/** Only touches what the screenshot shows on both pages: the sign-up button is below the fold, the heading is not. */
+function breakingCss(run: number) {
+  const accent = `hsl(${(run * 47) % 360} 75% 42%)`;
+  // neighbouring hues look the same to the comparison, so the heading moves by another distance too
+  const space = 12 + (run % 13) * 3;
+  return `h1 { color: ${accent} !important; padding-top: ${space}px !important; } button[type="submit"] { background: ${accent} !important; }`;
+}
+
 async function snap(page: Page, testInfo: TestInfo, name: string) {
   if (process.env.VISUAL_BREAK) {
-    // a visible change: the main button turns red and the heading moves
-    await page.addStyleTag({
-      content: 'button[type="submit"] { background: #dc2626 !important; } h1 { margin-top: 24px !important; }',
-    });
+    await page.addStyleTag({ content: breakingCss(Number(process.env.VISUAL_BREAK) || 1) });
   }
   await testInfo.attach(`${name}.visual.png`, {
     body: await page.screenshot({ animations: "disabled", caret: "hide" }),
